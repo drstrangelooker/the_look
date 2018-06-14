@@ -6,7 +6,6 @@ include: "*.view"
 # include all the dashboards
 include: "*.dashboard"
 
-
 persist_for: "5 seconds"
 
 explore: events {
