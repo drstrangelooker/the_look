@@ -4,9 +4,11 @@ connection: "thelook"
 include: "*.view"
 
 # include all the dashboards
-include: "*.dashboard"
+# include: "*.dashboard"
 
-persist_for: "5 seconds"
+datagroup: test_datagroup {
+  sql_trigger: SELECT NOW() ;;
+}
 
 explore: events {
   join: users {
