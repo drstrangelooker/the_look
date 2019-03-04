@@ -11,7 +11,7 @@ datagroup: test_datagroup {
 }
 
 datagroup: bughunt_test_dg {
-  sql_trigger: SELECT FLOOR(EXTRACT(epoch from GETDATE()) / (0.0833*60*60)) ;;
+  sql_trigger: SELECT FLOOR(UNIX_TIMESTAMP() / (0.0833*60*60)) ;;
 }
 
 explore: events {
