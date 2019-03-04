@@ -10,6 +10,10 @@ datagroup: test_datagroup {
   sql_trigger: SELECT NOW() ;;
 }
 
+datagroup: bughunt_test_dg {
+  sql_trigger: SELECT FLOOR(EXTRACT(epoch from GETDATE()) / (0.0833*60*60)) ;;
+}
+
 explore: events {
   join: users {
     type: left_outer
