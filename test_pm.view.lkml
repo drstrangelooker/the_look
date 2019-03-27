@@ -3,6 +3,8 @@ view: test_pm {
     sql: select '"quoted foo" bar' as foobar
       union all
       select 'unquoted foo bar'
+      union all
+      select '"quoted foo bar"'
        ;;
   }
 
