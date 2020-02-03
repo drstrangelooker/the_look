@@ -1,7 +1,8 @@
 view: pdt_reap_test {
   derived_table: {
     sql: select * from users ;;
-    persist_for: "1 second"
+    sql_trigger_value: select 1 ;;
+    publish_as_db_view: yes
     indexes: ["id"]
   }
   dimension: id {}
