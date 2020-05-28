@@ -19,6 +19,56 @@ view: order_items {
       value: "year"
     }
   }
+  parameter: top_h {
+    type: unquoted
+    default_value: "state"
+    allowed_value: {
+      value: "state"
+      label: "State"
+    }
+    allowed_value: {
+      value: "signup_year"
+      label: "Sign-up Year"
+    }
+  }
+  dimension: top_hierarchy {
+    label_from_parameter: top_h
+    type: string
+    # options:
+    #  - state -> city -> zip
+    #  - year -> month -> week
+    sql:
+      {% if top_h._parameter_value == "state" %}
+        ${users.state}
+      {% elsif top_h._parameter_value == "signup_year" %}
+        ${orders.created_year}
+      {% else %}
+        ${users.state}
+      {% endif %}
+    ;;
+  }
+  dimension: hierarchy_2 {
+    hidden: yes
+    type: string
+    label:"
+    {% if top_h._parameter_value == 'state' %}
+        City
+      {% elsif top_h._parameter_value == 'signup_year' %}
+        Sign-up Month
+      {% else %}
+        City
+      {% endif %}"
+    sql:
+    {% if top_h._parameter_value == 'state' %}
+    ${users.city}
+    {% elsif top_h._parameter_value == 'signup_year' %}
+    ${orders.created_month}
+    {% else %}
+    ${users.city}
+    {% endif %}
+
+    ;;
+  }
 
   dimension: id {
     primary_key: yes
