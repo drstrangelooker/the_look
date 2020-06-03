@@ -4,7 +4,7 @@
   elements:
   - title: New Tile
     name: New Tile
-    model: ecommerce
+    model: the_look
     explore: order_items
     type: table
     fields: [order_items.count, orders.created_date]
@@ -27,7 +27,7 @@
     height: 6
   - name: A Nuther Test
     title: A Nuther Test
-    model: ecommerce
+    model: the_look
     explore: order_items
     type: table
     fields: [orders.created_date, orders.total_profit, order_items.count]
@@ -96,7 +96,7 @@
     height: 6
   - name: Daily Profit
     title: Daily Profit
-    model: ecommerce
+    model: the_look
     explore: order_items
     type: looker_column
     fields: [orders.created_date, orders.total_revenue, order_items.returned, orders.cost]
@@ -167,7 +167,7 @@
     default_value: ''
     allow_multiple_values: true
     required: true
-    model: ecommerce
+    model: the_look
     explore: order_items
     listens_to_filters: []
     field: products.brand_name
@@ -180,7 +180,7 @@
     ui_config:
       type: advanced
       display: popover
-    model: ecommerce
+    model: the_look
     explore: order_items
     listens_to_filters: []
     field: users.city
@@ -196,7 +196,7 @@
       options:
         min: 0
         max: 5000
-    model: ecommerce
+    model: the_look
     explore: order_items
     listens_to_filters: []
     field: orders.cost
