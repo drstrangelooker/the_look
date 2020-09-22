@@ -76,6 +76,21 @@ explore: user_data {
   }
 }
 
+# Place in `the_look` model
+explore: +orders {
+  aggregate_table: rollup__created_quarter {
+    query: {
+      dimensions: [created_quarter]
+      timezone: "America/Los_Angeles"
+    }
+
+    materialization: {
+      persist_for: "24 hours"
+    }
+  }
+}
+
+
 explore: users {}
 
 explore: users_nn {}
