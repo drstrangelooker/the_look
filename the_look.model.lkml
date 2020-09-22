@@ -78,9 +78,9 @@ explore: user_data {
 
 # Place in `the_look` model
 explore: +orders {
-  aggregate_table: rollup__created_quarter {
+  aggregate_table: rollup__created_time__created_year {
     query: {
-      dimensions: [created_quarter]
+      dimensions: [created_time, created_year]
       timezone: "America/Los_Angeles"
     }
 
@@ -89,6 +89,7 @@ explore: +orders {
     }
   }
 }
+
 
 
 explore: users {}
